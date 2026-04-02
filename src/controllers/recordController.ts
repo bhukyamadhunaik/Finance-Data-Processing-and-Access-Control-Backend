@@ -78,7 +78,7 @@ export const getRecord = async (req: AuthenticatedRequest, res: Response, next: 
     const { id } = req.params;
     
     const record = await prisma.financialRecord.findUnique({
-      where: { id, isDeleted: false }
+      where: { id: id as string, isDeleted: false }
     });
 
     if (!record) {
@@ -98,7 +98,7 @@ export const updateRecord = async (req: AuthenticatedRequest, res: Response, nex
     const { amount, category, type, date, notes } = req.body;
 
     const record = await prisma.financialRecord.update({
-      where: { id, isDeleted: false },
+      where: { id: id as string, isDeleted: false },
       data: {
         amount,
         category,
@@ -124,7 +124,7 @@ export const deleteRecord = async (req: AuthenticatedRequest, res: Response, nex
 
     // Soft delete
     const record = await prisma.financialRecord.update({
-      where: { id },
+      where: { id: id as string },
       data: { isDeleted: true }
     });
 

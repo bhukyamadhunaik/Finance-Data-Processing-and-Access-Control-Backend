@@ -40,7 +40,7 @@ export const updateUserRole = async (req: Request, res: Response, next: NextFunc
     const { role } = req.body;
 
     const user = await prisma.user.update({
-      where: { id },
+      where: { id: id as string },
       data: { role }
     });
 
@@ -61,7 +61,7 @@ export const updateUserStatus = async (req: Request, res: Response, next: NextFu
     const { isActive } = req.body;
 
     const user = await prisma.user.update({
-      where: { id },
+      where: { id: id as string },
       data: { isActive }
     });
 
